@@ -1,0 +1,6 @@
+{
+    tasks: [
+        {title:'Купить печеньки', id:'task-1', isDone:false},
+        {title:'Купить молоко', id:'task-2', isDone:true}
+    ]
+}
