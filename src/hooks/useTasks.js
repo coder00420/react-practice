@@ -1,15 +1,8 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
-import useTasksLocalStorage from "./useTasksLocalStorage";
+import tasksAPI from "../API/tasksAPI";
 
 const useTasks = () => {
-    const {
-        saveTasks,
-        savedTasks
-    } = useTasksLocalStorage()
-    const [tasks, setTasks] = useState(savedTasks ?? [
-        {title:'Купить печеньки', id:'task-1', isDone:false},
-        {title:'Купить молоко', id:'task-2', isDone:true}
-    ])
+    const [tasks, setTasks] = useState([])
     
     const [newTaskTitle, setNewTaskTitle] = useState("")
     const [searchQuery, setSearchQuery] = useState("")
@@ -20,50 +13,54 @@ const useTasks = () => {
         const isConfirmed = confirm("Are you sure that you want to delete all tasks?")
 
         if (isConfirmed) {
-            setTasks([])
+            tasksAPI.deleteAll(tasks).then(() => setTasks([]))
         }
-    }, [])
+    }, [tasks])
 
     const deleteTask = useCallback((taskId) => {
-        setTasks(
-            tasks.filter((task) => task.id !== taskId)
-        )
+        tasksAPI.delete(taskId)
+            .then(() => {
+                setTasks(
+                    tasks.filter((task) => task.id !== taskId)
+                )
+            })
     }, [tasks])
 
     const toggleTaskComplete = useCallback((taskId, isDone) => {
-        setTasks(
-            tasks.map((task) => {
+        tasksAPI.toggleComplete(taskId, isDone)
+            .then(setTasks(
+                tasks.map((task) => {
                     if (task.id == taskId) return { ...task, isDone}
                     return task
                 })
-        )
+            ))
     }, [tasks])
 
     const addTask = useCallback(
         (title) => {
             const newTask = {
-                id: crypto?.randomUUID() ?? Date.now().toString(),
                 title,
                 isDone: false
             }
 
-            setTasks((prevTasks) => [...prevTasks, newTask])
-            setNewTaskTitle("")
-            setSearchQuery("")
-            newTaskInputRef.current.focus()
+            tasksAPI.add(newTask)
+                .then((addedTask) => {
+                    setTasks((prevTasks) => [...prevTasks, addedTask])
+                    setNewTaskTitle("")
+                    setSearchQuery("")
+                    newTaskInputRef.current.focus()
+                })
         }, []
-    )
-    
-    useEffect(
-        () => {
-            saveTasks(tasks)
-        },
-        [tasks]
     )
 
     useEffect(
         () => {
             newTaskInputRef.current.focus()
+
+            fetch("http://localhost:3001/tasks")
+                .then((response) => response.json())
+                .then(setTasks)
+            console.log(1111111111111)
         },
         []
     )
