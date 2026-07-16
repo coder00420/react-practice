@@ -6,6 +6,16 @@ const tasksAPI = {
         return fetch(url).then((response) => response.json())
     },
 
+    getById: (id) => {
+        return fetch(`${url}/${id}`).then((response) => {
+            if (!response.ok) {
+                return new Promise((resolve, reject) => reject(new Error('Page not found')))
+            }
+
+            return response.json()
+        })
+    },
+
     add: (newTask) => {
         return fetch(url, {
             method: "POST",

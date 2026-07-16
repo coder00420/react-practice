@@ -60,7 +60,6 @@ const useTasks = () => {
             fetch("http://localhost:3001/tasks")
                 .then((response) => response.json())
                 .then(setTasks)
-            console.log(1111111111111)
         },
         []
     )
