@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react"
 import tasksAPI from "../API/tasksAPI"
 
-const TaskPage = () => {
-    const id = '123'
+const TaskPage = (props) => {
+    const {params} = props
+    const id = params.id
 
     const [isLoading, setIsLoading] = useState(true)
     const [task, setTask] = useState(null)
