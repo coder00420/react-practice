@@ -1,8 +1,12 @@
-import ToDoItem from "./ToDoItem"
+import ToDoItem from "../ToDoItem/ToDoItem"
 import { memo, useContext } from "react"
-import { TasksContext } from "../context/TasksContext"
+import { TasksContext } from "../../context/TasksContext"
 
-const ToDoList = () => {
+const ToDoList = (props) => {
+  const {
+    styles
+  } = props
+  
   const {
     tasks,
     filteredTasks
@@ -13,21 +17,21 @@ const ToDoList = () => {
 
     if(!hasTasks) {
         return (
-            <div className="todo__empty-message">There are no tasks yet</div>
+            <div className={`${styles.emptyMessage}`}>There are no tasks yet</div>
         )
     }
 
     if (hasTasks && isEmptyFilteredTasks) {
       return (
-        <div className="todo__empty-message">No tasks found</div>
+        <div className={`${styles.emptyMessage}`}>No tasks found</div>
       )
     }
     
     return (
-      <ul className="todo__list">
+      <ul className={styles.list}>
         {(filteredTasks ?? tasks).map((task) => (
           <ToDoItem
-            className='todo__item'
+            className={styles.item}
             key={task.id}
             {...task}
           />
