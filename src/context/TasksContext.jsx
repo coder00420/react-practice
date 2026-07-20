@@ -13,13 +13,15 @@ export const TasksProvider = (props) => {
         searchQuery,
         newTaskInputRef,
         newTaskTitle,
+        disappearingTaskId,
+        appearingTaskId,
         deleteTask,
         deleteAllTasks,
         toggleTaskComplete,
         setTasks,
         setSearchQuery,
         addTask,
-        setNewTaskTitle
+        setNewTaskTitle,
     } = useTasks()
 
     const {
@@ -37,13 +39,15 @@ export const TasksProvider = (props) => {
                 searchQuery,
                 newTaskInputRef,
                 newTaskTitle,
+                disappearingTaskId,
+                appearingTaskId,
                 deleteTask,
                 deleteAllTasks,
                 toggleTaskComplete,
                 setTasks,
                 setSearchQuery,
                 addTask,
-                setNewTaskTitle
+                setNewTaskTitle,
             }}
         >
           {children}  

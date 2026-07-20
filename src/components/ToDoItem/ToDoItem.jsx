@@ -1,7 +1,8 @@
-import { memo, useContext } from 'react'
+import { memo, useContext, useRef } from 'react'
 import { TasksContext } from '../../context/TasksContext'
 import RouterLink from '../RouterLink/RouterLink'
-import styles from "./ToDoItem.module.css"
+import styles from "./ToDoItem.module.scss"
+import useCombinedRef from '../../hooks/useCombinedRef'
 
 const ToDoItem = (props) => {
   const {
@@ -14,14 +15,23 @@ const ToDoItem = (props) => {
   const {
     firstIncompleteTaskId,
     firstIncompleteTaskRef,
+    disappearingTaskId,
+    appearingTaskId,
     deleteTask,
-    toggleTaskComplete
+    toggleTaskComplete,
   } = useContext(TasksContext)
-  
+
+  console.log(appearingTaskId)
+
   return (
         <li 
-          className={`${styles.todoItem} ${className}`} 
-          ref={id === firstIncompleteTaskId ? firstIncompleteTaskRef : null}
+          className={`
+            ${styles.todoItem} 
+            ${className} 
+            ${disappearingTaskId === id ? styles.isDisappearing : ''}
+            ${appearingTaskId === id ? styles.isAppearing : ''}
+          `} 
+          ref={firstIncompleteTaskId === id ? firstIncompleteTaskRef : null}
         >
           <input
             className={styles.checkbox}
