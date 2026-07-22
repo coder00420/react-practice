@@ -1,4 +1,20 @@
 {
-  "tasks": [],
+  "tasks": [
+    {
+      "title": "a",
+      "isDone": false,
+      "id": "_EGD3ajrnLI"
+    },
+    {
+      "title": "b",
+      "isDone": false,
+      "id": "2hiAtKA37Ls"
+    },
+    {
+      "title": "c",
+      "isDone": false,
+      "id": "cc-pvWc49Ik"
+    }
+  ],
   "$schema": "./node_modules/json-server/schema.json"
 }
