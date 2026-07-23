@@ -1,19 +1,19 @@
 {
   "tasks": [
     {
-      "title": "a",
+      "title": "Первый",
       "isDone": false,
-      "id": "_EGD3ajrnLI"
+      "id": "qBHd_t2cJv0"
     },
     {
-      "title": "b",
+      "title": "Второй",
       "isDone": false,
-      "id": "2hiAtKA37Ls"
+      "id": "vwyCcR3SjeU"
     },
     {
-      "title": "c",
+      "title": "Третий",
       "isDone": false,
-      "id": "cc-pvWc49Ik"
+      "id": "ojk7vW2Z8vo"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
