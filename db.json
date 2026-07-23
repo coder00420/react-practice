@@ -1,19 +1,24 @@
 {
   "tasks": [
     {
-      "title": "Первый",
+      "title": "a",
       "isDone": false,
-      "id": "qBHd_t2cJv0"
+      "id": "GK6TcJIYqgQ"
     },
     {
-      "title": "Второй",
+      "title": "b",
       "isDone": false,
-      "id": "vwyCcR3SjeU"
+      "id": "nPaHoQOogFU"
     },
     {
-      "title": "Третий",
+      "title": "c",
       "isDone": false,
-      "id": "ojk7vW2Z8vo"
+      "id": "9GwBgtxUT6I"
+    },
+    {
+      "title": "a",
+      "isDone": false,
+      "id": "hhVnhQ7Bv3E"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

@@ -12,7 +12,6 @@ export const TasksProvider = (props) => {
         filteredTasks,
         searchQuery,
         newTaskInputRef,
-        newTaskTitle,
         disappearingTaskId,
         appearingTaskId,
         deleteTask,
@@ -20,7 +19,6 @@ export const TasksProvider = (props) => {
         toggleTaskComplete,
         setSearchQuery,
         addTask,
-        setNewTaskTitle,
     } = useTasks()
 
     const {
@@ -34,7 +32,6 @@ export const TasksProvider = (props) => {
             filteredTasks,
             searchQuery,
             newTaskInputRef,
-            newTaskTitle,
             disappearingTaskId,
             appearingTaskId,
             deleteTask,
@@ -42,7 +39,6 @@ export const TasksProvider = (props) => {
             toggleTaskComplete,
             setSearchQuery,
             addTask,
-            setNewTaskTitle,
             firstIncompleteTaskId,
             firstIncompleteTaskRef,
         }), [
@@ -50,7 +46,6 @@ export const TasksProvider = (props) => {
             filteredTasks,
             searchQuery,
             newTaskInputRef,
-            newTaskTitle,
             disappearingTaskId,
             appearingTaskId,
             deleteTask,
@@ -58,7 +53,6 @@ export const TasksProvider = (props) => {
             toggleTaskComplete,
             setSearchQuery,
             addTask,
-            setNewTaskTitle,
             firstIncompleteTaskId,
             firstIncompleteTaskRef,
         ]

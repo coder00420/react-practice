@@ -10,10 +10,10 @@ const AddTaskForm = (props) => {
   
   const {
     addTask,
-    newTaskTitle,
-    setNewTaskTitle,
     newTaskInputRef
   } = useContext(TasksContext)
+
+  const [newTaskTitle, setNewTaskTitle] = useState("")
 
   const [error, setError] = useState('')
 
@@ -23,7 +23,7 @@ const AddTaskForm = (props) => {
   const onSubmit = (event) => {
     event.preventDefault()
     if (!isNewTaskTitleEmpty) {
-      addTask(clearNewTaskTitle)
+      addTask(clearNewTaskTitle, setNewTaskTitle)
     }
   }
 
