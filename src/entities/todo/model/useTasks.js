@@ -88,8 +88,7 @@ const useTasks = () => {
         () => {
             newTaskInputRef.current.focus()
 
-            fetch("http://localhost:3001/tasks")
-                .then((response) => response.json())
+            tasksAPI.getAll()
                 .then((tasks) => {
                     dispatch({ type: 'SET_ALL', tasks: tasks })
                 })
