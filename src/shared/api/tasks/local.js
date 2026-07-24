@@ -27,7 +27,7 @@ const localAPI = {
         await delay()
         
         return read()
-            .find((task) => task.id === id) ?? null
+            .find((task) => task.id === id) ?? new Promise((resolve, reject) => reject(new Error('Page not found')))
     },
     
     add: async (task) => {
